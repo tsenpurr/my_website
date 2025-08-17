@@ -1,0 +1,81 @@
+:root {
+  --bg: #0a0c12;
+  --fg: #f6f7fb;
+  --muted: #b4bfd1;
+  --accent: #2563eb;    /* 深藍 */
+  --accent-2: #22d3ee;  /* 青綠 */
+  --glass: rgba(255, 255, 255, 0.08);
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --hero-img: url('https://upload.wikimedia.org/wikipedia/commons/2/27/Yorushika_Logo.jpg');
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Noto Sans, "Helvetica Neue", Arial;
+  color: var(--fg);
+  background:
+    radial-gradient(1200px circle at 10% -10%, rgba(34,197,94,.12), transparent 40%),
+    linear-gradient(180deg, #0a0a12, #0e0f17);
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+.container { width: min(1100px, 92%); margin: 0 auto; }
+
+/* ====== Navbar ====== */
+.nav { position: fixed; top: 0; left: 0; right: 0; backdrop-filter: blur(10px); background: rgba(10,12,18,.45); border-bottom: 1px solid rgba(255,255,255,.08); z-index: 50; }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+.logo { font-weight: 800; letter-spacing: 1px; }
+.nav a { margin-left: 20px; opacity: .85; }
+.nav a:hover { opacity: 1; border-bottom: 2px solid var(--accent); }
+
+/* ====== Hero ====== */
+.hero { min-height: 100vh; display: grid; place-items: center; position: relative; padding-top: 70px; }
+.hero::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.35), rgba(0,0,0,.65)), var(--hero-img) center/cover no-repeat;
+  filter: saturate(1.05) contrast(1.05);
+  z-index: -2;
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(800px circle at 70% 20%, rgba(34,211,238,.12), transparent 40%),
+              radial-gradient(800px circle at 20% 80%, rgba(37,99,235,.12), transparent 40%);
+  z-index: -1;
+}
+.hero-card { background: var(--glass); border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 28px; box-shadow: var(--shadow); max-width: 780px; text-align: center; }
+.hero h1 { font-size: clamp(2rem, 6vw, 4rem); margin: 0 0 10px; line-height: 1.05; }
+.hero p { color: var(--muted); margin: 0 0 20px; }
+
+.btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn { padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); transition: transform .15s ease, box-shadow .15s ease; cursor: pointer; }
+.btn.primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); border: none; color: #0b0b12; font-weight: 700; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+
+/* ====== Sections ====== */
+.section { padding: 72px 0; }
+.section h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin: 0 0 16px; }
+.p { color: var(--muted); }
+
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(12, 1fr); }
+.card { grid-column: span 4; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; overflow: hidden; transition: transform .2s ease, border-color .2s ease; }
+.card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.18); }
+.card img { width: 100%; height: 220px; object-fit: cover; }
+.card .p { padding: 14px; }
+
+footer { padding: 30px 0 60px; color: #9aa0ad; text-align: center; border-top: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.02); }
+
+.badge { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: .85rem; background: rgba(255,255,255,.08); padding: 2px 6px; border-radius: 6px; }
+
+/* ====== RWD ====== */
+@media (max-width: 900px) { .card { grid-column: span 6; } }
+@media (max-width: 580px) {
+  .nav a { margin-left: 14px; font-size: .95rem; }
+  .hero-card { padding: 20px; }
+  .card { grid-column: span 12; }
+}
+
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
